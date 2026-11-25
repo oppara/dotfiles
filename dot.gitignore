@@ -83,3 +83,5 @@ $RECYCLE.BIN/
 **/.claude/.cc-writes/
 cclens.db
 devurls.md
+
+**/.claude/settings.local.json
