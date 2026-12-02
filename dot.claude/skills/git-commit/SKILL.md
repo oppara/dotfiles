@@ -5,7 +5,7 @@ description: ステージ済みの変更を分析し、Conventional Commits形�
 
 # Git Commit
 
-ステージ済みの変更を確認し、`dot.gitmessage` の規約に沿ったコミットメッセージを作成してコミットする。
+ステージ済みの変更を確認し、`~/.gitmessage` の規約に沿ったコミットメッセージを作成してコミットする。
 
 ## Step 1: ブランチ確認
 
@@ -30,8 +30,8 @@ description: ステージ済みの変更を分析し、Conventional Commits形�
 3. `git log` で直近のコミットスタイルを確認する
 4. `git diff --cached` の内容に基づき、包括的なコミットメッセージを作成する
    - 形式: `<type>[(optional scope)]: <description>`
-   - スコープは変更範囲が明確な場合のみ付ける（例: `fix(zsh): ...`, `feat(bash): ...`）。複数領域にまたがる、または明確なスコープが無い場合はスコープを省略する（例: `chore: ...`）
-   - type は `dot.gitmessage` の定義に従う: `build` `chore` `ci` `config` `deps` `docs` `feat` `fix` `mv` `perf` `prune` `refactor` `release` `revert` `security` `style` `test` `typo`
+   - スコープは必ず付ける。複数ファイルや複数領域にまたがる場合も、最も近い領域を選ぶ（例: `fix(zsh): ...`, `config(claude): ...`）
+   - type は `~/.gitmessage` の定義に従う: `build` `chore` `ci` `config` `deps` `docs` `feat` `fix` `mv` `perf` `prune` `refactor` `release` `revert` `security` `style` `test` `typo`
    - `feat` と `fix` の使い分けに注意する: 新しい機能・挙動を追加する場合は `feat`、既存の機能・挙動の不具合や不足を直す場合は `fix`
    - 1行目（`<type>[(optional scope)]: <description>`）は理由や背景を含めず、極限まで短い英文の動詞句で書く（例: `fix(claude): unbind ctrl+j to fix scroll conflict`。NG例: `unbind ctrl+j newline so scroll works while typing` のように理由まで詰め込む）。理由・背景は本文の箇条書きに書く
    - `<description>` はなるべく短くする。基本的にすべて小文字で書く（固有名詞・略語などやむを得ない場合を除く）
@@ -48,4 +48,4 @@ description: ステージ済みの変更を分析し、Conventional Commits形�
 
 - `git add` は絶対に実行しない
 - ステージ済みの変更のみを対象とする
-- Step 5 の AskUserQuestion 確認なしに `git commit` を実行することは絶対に禁止。確認をスキップして直接コミットしてはならない
+- コミットワークフロー手順5の AskUserQuestion 確認なしに `git commit` を実行することは絶対に禁止。確認をスキップして直接コミットしてはならない
