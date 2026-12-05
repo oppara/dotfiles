@@ -65,4 +65,9 @@ if command -v tirith &>/dev/null; then
   eval "$(tirith init --shell zsh)"
 fi
 
+# tmux autostart (iTerm only)
+if [[ -z $TMUX && $TERM_PROGRAM == iTerm.app ]] && command -v tmux &>/dev/null; then
+  exec tmux new
+fi
+
 # vim: ft=zsh fdm=marker
