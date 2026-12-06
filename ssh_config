@@ -9,6 +9,7 @@ Host *
     ForwardAgent yes
     UseKeychain yes
     AddKeysToAgent yes
+    KexAlgorithms ^mlkem768x25519-sha256
 
     controlmaster auto
     ControlPath ~/.ssh/control/%C
