@@ -12,6 +12,7 @@ Host *
     KexAlgorithms ^mlkem768x25519-sha256
 
     controlmaster auto
+    # mkdir -p ~/.ssh/control && chmod 700 ~/.ssh/control
     ControlPath ~/.ssh/control/%C
     controlpersist 4h
 
